@@ -8,8 +8,8 @@ const cheerio = require('cheerio');
 const logger = require('../utils/logger');
 
 // Bangladesh Bank URLs
-const BB_MAIN_URL = 'https://www.bb.org.bd/';
-const BB_NEWS_URL = 'https://www.bb.org.bd/en/index.php/news/all';
+const BB_MAIN_URL = process.env.BB_URL || 'https://www.bb.org.bd/';
+const BB_NEWS_URL = process.env.BB_NEWS_URL || 'https://www.bb.org.bd/en/index.php/news/all';
 
 /**
  * Scrape Bangladesh Bank for official holidays

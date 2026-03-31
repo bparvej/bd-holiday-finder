@@ -9,7 +9,7 @@ const cheerio = require('cheerio');
 const logger = require('../utils/logger');
 
 // URLs for financial data
-const BANKSBD_URL = 'https://www.banksbd.org/';
+const BANKSBD_URL = process.env.BANKSBD_URL || 'https://www.banksbd.org/';
 
 /**
  * Scrape FID and financial institution holidays

@@ -28,7 +28,7 @@ async function getAllHolidays(startDate, endDate) {
       process.env.ENABLE_DSE_SCRAPER !== 'false' ? scrapeDSE(startDate, endDate) : Promise.resolve([]),
       process.env.ENABLE_CSE_SCRAPER !== 'false' ? scrapeCSE(startDate, endDate) : Promise.resolve([]),
       process.env.ENABLE_BB_SCRAPER !== 'false' ? scrapeBB(startDate, endDate) : Promise.resolve([]),
-      process.env.ENABLE_FID_SCRAPER !== 'false' ? scrapeFID(startDate, endDate) : Promise.resolve([]),
+      //process.env.ENABLE_FID_SCRAPER !== 'false' ? scrapeFID(startDate, endDate) : Promise.resolve([]),
     ]);
 
     logger.info('Web scraping completed', {
@@ -75,16 +75,37 @@ async function getAllHolidays(startDate, endDate) {
 
 /**
  * Consolidate holidays from multiple sources, removing duplicates
+ * Prioritizes DSE data over other sources
  * @param {Array} holidays
  * @returns {Array}
  */
 function consolidateHolidays(holidays) {
   const consolidated = new Map();
 
-  holidays.forEach(holiday => {
+  // First pass: prioritize DSE data
+  const dseHolidays = holidays.filter(h => h.source === 'dse');
+  const otherHolidays = holidays.filter(h => h.source !== 'dse');
+
+  // Process DSE holidays first
+  dseHolidays.forEach(holiday => {
+    const key = holiday.date;
+    consolidated.set(key, {
+      date: holiday.date,
+      name: holiday.name,
+      bengaliName: holiday.bengaliName || '',
+      type: holiday.type || 'Stock Market Holiday',
+      sources: [holiday.source],
+      confidence: holiday.confidence || 0.85,
+      description: holiday.description || holiday.name,
+    });
+  });
+
+  // Second pass: merge other sources, but don't override DSE data
+  otherHolidays.forEach(holiday => {
     const key = holiday.date;
 
     if (!consolidated.has(key)) {
+      // No DSE data for this date, add it
       consolidated.set(key, {
         date: holiday.date,
         name: holiday.name,
@@ -95,27 +116,21 @@ function consolidateHolidays(holidays) {
         description: holiday.description || holiday.name,
       });
     } else {
-      // Merge with existing entry
+      // DSE data exists, only add source if not already present
       const existing = consolidated.get(key);
-
-      // Add source if not already present
       if (!existing.sources.includes(holiday.source)) {
         existing.sources.push(holiday.source);
-      }
 
-      // Update confidence if new data is more confident
-      if (holiday.confidence && holiday.confidence > existing.confidence) {
-        existing.confidence = holiday.confidence;
-      }
-
-      // Use more detailed name if available
-      if (holiday.name && holiday.name.length > existing.name.length) {
-        existing.name = holiday.name;
-      }
-
-      // Add Bengali name if not present
-      if (!existing.bengaliName && holiday.bengaliName) {
-        existing.bengaliName = holiday.bengaliName;
+        // If this source has higher confidence, update some fields
+        if (holiday.confidence && holiday.confidence > existing.confidence) {
+          existing.confidence = holiday.confidence;
+          if (holiday.name && holiday.name.length > existing.name.length) {
+            existing.name = holiday.name;
+          }
+          if (!existing.bengaliName && holiday.bengaliName) {
+            existing.bengaliName = holiday.bengaliName;
+          }
+        }
       }
     }
   });

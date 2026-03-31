@@ -7,7 +7,7 @@ const axios = require('axios');
 const cheerio = require('cheerio');
 const logger = require('../utils/logger');
 
-const CSE_URL = 'https://www.csebd.com/';
+const CSE_URL = process.env.CSE_URL || 'https://www.cse.com.bd/about/holidays';
 
 /**
  * Scrape CSE for holidays
@@ -29,16 +29,22 @@ async function scrapeCSE(startDate, endDate) {
     const $ = cheerio.load(response.data);
     const holidays = [];
 
-    // CSE typically lists holidays in tables or announcements
-    $('table').each((index, element) => {
+    // CSE holiday page has a specific table structure for holidays
+    // Look for tables containing holiday information
+    $('table, .holiday-table, .trading-holidays, #holidays').each((index, element) => {
       const rows = $(element).find('tr');
       rows.each((i, row) => {
-        const text = $(row).text().toLowerCase();
-        if (text.includes('holiday') || text.includes('closed') || text.includes('closure')) {
-          const cells = $(row).find('td');
-          if (cells.length >= 2) {
-            const dateStr = $(cells[0]).text().trim();
-            const reason = $(cells[1]).text().trim();
+        const cells = $(row).find('td, th');
+        if (cells.length >= 2) {
+          const dateStr = $(cells[0]).text().trim();
+          const reason = $(cells[1]).text().trim();
+
+          // Check if this looks like a holiday entry
+          const text = $(row).text().toLowerCase();
+          if (text.includes('holiday') || text.includes('closed') || text.includes('closure') ||
+              text.includes('trading') || text.includes('market') || text.includes('suspension') ||
+              reason.toLowerCase().includes('holiday') || reason.toLowerCase().includes('closed') ||
+              reason.toLowerCase().includes('trading') || reason.toLowerCase().includes('market')) {
 
             const parsedDate = parseDate(dateStr);
             if (parsedDate && isInRange(parsedDate, startDate, endDate)) {
@@ -55,10 +61,11 @@ async function scrapeCSE(startDate, endDate) {
       });
     });
 
-    // Check announcements and notices
-    $('.announcement, .news, .notice').each((index, element) => {
+    // Check announcements and notices on holiday page
+    $('.announcement, .news, .notice, .holiday-info, .trading-notice').each((index, element) => {
       const text = $(element).text();
-      if (text.toLowerCase().includes('holiday') || text.toLowerCase().includes('closed')) {
+      if (text.toLowerCase().includes('holiday') || text.toLowerCase().includes('closed') ||
+          text.toLowerCase().includes('trading') || text.toLowerCase().includes('market')) {
         const dateMatch = text.match(/\d{1,2}[-\/]\d{1,2}[-\/]\d{2,4}/);
         if (dateMatch) {
           const parsedDate = parseDate(dateMatch[0]);

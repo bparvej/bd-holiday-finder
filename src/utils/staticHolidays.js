@@ -11,7 +11,7 @@ const staticHolidays = [
     name: 'International Mother Language Day',
     bengaliName: 'আন্তর্জাতিক মাতৃভাষা দিবস',
     type: 'National Holiday',
-    sources: ['bb'],
+    sources: ['static'],
     confidence: 0.95,
   },
   {
@@ -19,7 +19,7 @@ const staticHolidays = [
     name: 'Independence Day',
     bengaliName: 'স্বাধীনতা দিবস',
     type: 'National Holiday',
-    sources: ['bb'],
+    sources: ['static'],
     confidence: 0.95,
   },
   {
@@ -27,7 +27,7 @@ const staticHolidays = [
     name: 'Birthday of Bangabandhu Sheikh Mujibur Rahman',
     bengaliName: 'বঙ্গবন্ধু শেখ মুজিবুর রহমানের জন্ম দিবস',
     type: 'National Holiday',
-    sources: ['bb'],
+    sources: ['static'],
     confidence: 0.95,
   },
   {
@@ -35,7 +35,7 @@ const staticHolidays = [
     name: 'Independence Declaration Day',
     bengaliName: 'স্বাধীনতার ঘোষণা দিবস',
     type: 'National Holiday',
-    sources: ['bb'],
+    sources: ['static'],
     confidence: 0.95,
   },
   {
@@ -43,7 +43,7 @@ const staticHolidays = [
     name: 'Pohela Boishakh',
     bengaliName: 'পহেলা বৈশাখ',
     type: 'Cultural Holiday',
-    sources: ['bb'],
+    sources: ['static'],
     confidence: 0.90,
   },
   {
@@ -51,7 +51,7 @@ const staticHolidays = [
     name: 'Pohela Boishakh (Holiday)',
     bengaliName: 'পহেলা বৈশাখ (ছুটির দিন)',
     type: 'Cultural Holiday',
-    sources: ['bb'],
+    sources: ['static'],
     confidence: 0.90,
   },
   {
@@ -59,7 +59,7 @@ const staticHolidays = [
     name: 'International Labour Day',
     bengaliName: 'আন্তর্জাতিক শ্রম দিবস',
     type: 'National Holiday',
-    sources: ['bb'],
+    sources: ['static'],
     confidence: 0.95,
   },
   {
@@ -67,7 +67,7 @@ const staticHolidays = [
     name: 'National Mourning Day',
     bengaliName: 'জাতীয় শোক দিবস',
     type: 'National Holiday',
-    sources: ['bb'],
+    sources: ['static'],
     confidence: 0.95,
   },
   {
@@ -75,7 +75,7 @@ const staticHolidays = [
     name: 'Victory Day',
     bengaliName: 'বিজয় দিবস',
     type: 'National Holiday',
-    sources: ['bb'],
+    sources: ['static'],
     confidence: 0.95,
   },
   {
@@ -83,7 +83,7 @@ const staticHolidays = [
     name: 'Victory Day',
     bengaliName: 'বিজয় দিবস',
     type: 'National Holiday',
-    sources: ['bb'],
+    sources: ['static'],
     confidence: 0.95,
   },
   {
@@ -91,7 +91,7 @@ const staticHolidays = [
     name: 'Christmas Day',
     bengaliName: 'বড়দিন',
     type: 'Cultural Holiday',
-    sources: ['bb'],
+    sources: ['static'],
     confidence: 0.90,
   },
   // Eid Holidays 2025 (approximate dates - subject to moon sighting)
@@ -100,7 +100,7 @@ const staticHolidays = [
     name: 'Eid-ul-Fitr',
     bengaliName: 'ঈদুল ফিতর',
     type: 'Religious Holiday',
-    sources: ['bb'],
+    sources: ['static'],
     confidence: 0.80,
   },
   {
@@ -108,7 +108,7 @@ const staticHolidays = [
     name: 'Eid-ul-Fitr',
     bengaliName: 'ঈদুল ফিতর',
     type: 'Religious Holiday',
-    sources: ['bb'],
+    sources: ['static'],
     confidence: 0.80,
   },
   {
@@ -116,7 +116,7 @@ const staticHolidays = [
     name: 'Eid-ul-Fitr Holiday',
     bengaliName: 'ঈদুল ফিতর ছুটি',
     type: 'Religious Holiday',
-    sources: ['bb'],
+    sources: ['static'],
     confidence: 0.80,
   },
   {
@@ -124,7 +124,7 @@ const staticHolidays = [
     name: 'Eid-ul-Adha',
     bengaliName: 'ঈদুল আযহা',
     type: 'Religious Holiday',
-    sources: ['bb'],
+    sources: ['static'],
     confidence: 0.80,
   },
   {
@@ -132,7 +132,7 @@ const staticHolidays = [
     name: 'Eid-ul-Adha',
     bengaliName: 'ঈদুল আযহা',
     type: 'Religious Holiday',
-    sources: ['bb'],
+    sources: ['static'],
     confidence: 0.80,
   },
   {
@@ -140,7 +140,7 @@ const staticHolidays = [
     name: 'Eid-ul-Adha Holiday',
     bengaliName: 'ঈদুল আযহা ছুটি',
     type: 'Religious Holiday',
-    sources: ['bb'],
+    sources: ['static'],
     confidence: 0.80,
   },
   {
@@ -148,7 +148,7 @@ const staticHolidays = [
     name: 'Islamic New Year',
     bengaliName: 'ইসলামিক নববর্ষ',
     type: 'Religious Holiday',
-    sources: ['bb'],
+    sources: ['static'],
     confidence: 0.75,
   },
   {
@@ -156,7 +156,7 @@ const staticHolidays = [
     name: 'Eidus-Safar Holiday',
     bengaliName: 'ঈদুস সফর ছুটি',
     type: 'Religious Holiday',
-    sources: ['bb'],
+    sources: ['static'],
     confidence: 0.75,
   },
   {
@@ -164,7 +164,7 @@ const staticHolidays = [
     name: 'Eidus-Safar Holiday',
     bengaliName: 'ঈদুস সফর ছুটি',
     type: 'Religious Holiday',
-    sources: ['bb'],
+    sources: ['static'],
     confidence: 0.75,
   },
 
@@ -174,7 +174,7 @@ const staticHolidays = [
     name: 'International Mother Language Day',
     bengaliName: 'আন্তর্জাতিক মাতৃভাষা দিবস',
     type: 'National Holiday',
-    sources: ['bb'],
+    sources: ['static'],
     confidence: 0.95,
   },
   {
@@ -182,7 +182,7 @@ const staticHolidays = [
     name: 'Independence Day',
     bengaliName: 'স্বাধীনতা দিবস',
     type: 'National Holiday',
-    sources: ['bb'],
+    sources: ['static'],
     confidence: 0.95,
   },
   {
@@ -190,7 +190,7 @@ const staticHolidays = [
     name: 'Birthday of Bangabandhu Sheikh Mujibur Rahman',
     bengaliName: 'বঙ্গবন্ধু শেখ মুজিবুর রহমানের জন্ম দিবস',
     type: 'National Holiday',
-    sources: ['bb'],
+    sources: ['static'],
     confidence: 0.95,
   },
   {
@@ -198,7 +198,7 @@ const staticHolidays = [
     name: 'Independence Declaration Day',
     bengaliName: 'স্বাধীনতার ঘোষণা দিবস',
     type: 'National Holiday',
-    sources: ['bb'],
+    sources: ['static'],
     confidence: 0.95,
   },
   {
@@ -206,7 +206,7 @@ const staticHolidays = [
     name: 'Pohela Boishakh',
     bengaliName: 'পহেলা বৈশাখ',
     type: 'Cultural Holiday',
-    sources: ['bb'],
+    sources: ['static'],
     confidence: 0.90,
   },
   {
@@ -214,7 +214,7 @@ const staticHolidays = [
     name: 'Pohela Boishakh (Holiday)',
     bengaliName: 'পহেলা বৈশাখ (ছুটির দিন)',
     type: 'Cultural Holiday',
-    sources: ['bb'],
+    sources: ['static'],
     confidence: 0.90,
   },
   {
@@ -222,7 +222,7 @@ const staticHolidays = [
     name: 'International Labour Day',
     bengaliName: 'আন্তর্জাতিক শ্রম দিবস',
     type: 'National Holiday',
-    sources: ['bb'],
+    sources: ['static'],
     confidence: 0.95,
   },
   {
@@ -230,7 +230,7 @@ const staticHolidays = [
     name: 'National Mourning Day',
     bengaliName: 'জাতীয় শোক দিবস',
     type: 'National Holiday',
-    sources: ['bb'],
+    sources: ['static'],
     confidence: 0.95,
   },
   {
@@ -238,7 +238,7 @@ const staticHolidays = [
     name: 'Victory Day',
     bengaliName: 'বিজয় দিবস',
     type: 'National Holiday',
-    sources: ['bb'],
+    sources: ['static'],
     confidence: 0.95,
   },
   {
@@ -246,7 +246,7 @@ const staticHolidays = [
     name: 'Victory Day',
     bengaliName: 'বিজয় দিবস',
     type: 'National Holiday',
-    sources: ['bb'],
+    sources: ['static'],
     confidence: 0.95,
   },
   {
@@ -254,7 +254,7 @@ const staticHolidays = [
     name: 'Christmas Day',
     bengaliName: 'বড়দিন',
     type: 'Cultural Holiday',
-    sources: ['bb'],
+    sources: ['static'],
     confidence: 0.90,
   },
   // Eid Holidays 2026 (approximate dates - subject to moon sighting)
@@ -263,7 +263,7 @@ const staticHolidays = [
     name: 'Eid-ul-Fitr',
     bengaliName: 'ঈদুল ফিতর',
     type: 'Religious Holiday',
-    sources: ['bb'],
+    sources: ['static'],
     confidence: 0.80,
   },
   {
@@ -271,7 +271,7 @@ const staticHolidays = [
     name: 'Eid-ul-Fitr',
     bengaliName: 'ঈদুল ফিতর',
     type: 'Religious Holiday',
-    sources: ['bb'],
+    sources: ['static'],
     confidence: 0.80,
   },
   {
@@ -279,7 +279,7 @@ const staticHolidays = [
     name: 'Eid-ul-Fitr Holiday',
     bengaliName: 'ঈদুল ফিতর ছুটি',
     type: 'Religious Holiday',
-    sources: ['bb'],
+    sources: ['static'],
     confidence: 0.80,
   },
   {
@@ -287,7 +287,7 @@ const staticHolidays = [
     name: 'Eid-ul-Adha',
     bengaliName: 'ঈদুল আযহা',
     type: 'Religious Holiday',
-    sources: ['bb'],
+    sources: ['static'],
     confidence: 0.80,
   },
   {
@@ -295,7 +295,7 @@ const staticHolidays = [
     name: 'Eid-ul-Adha',
     bengaliName: 'ঈদুল আযহা',
     type: 'Religious Holiday',
-    sources: ['bb'],
+    sources: ['static'],
     confidence: 0.80,
   },
   {
@@ -303,7 +303,7 @@ const staticHolidays = [
     name: 'Eid-ul-Adha Holiday',
     bengaliName: 'ঈদুল আযহা ছুটি',
     type: 'Religious Holiday',
-    sources: ['bb'],
+    sources: ['static'],
     confidence: 0.80,
   },
 ];
