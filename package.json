@@ -1,0 +1,37 @@
+{
+  "name": "bd-holiday-finder",
+  "version": "1.0.0",
+  "description": "Bangladesh Holiday Finder - Scrapes multiple sources and uses AI to identify holidays",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "node src/index.js",
+    "start": "node src/index.js",
+    "test": "node src/test.js"
+  },
+  "keywords": [
+    "bangladesh",
+    "holidays",
+    "scraper",
+    "ai",
+    "gemini"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@google/generative-ai": "^0.3.0",
+    "axios": "^1.7.7",
+    "cheerio": "^1.0.0-rc.12",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bparvej/bd-holiday-finder.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bparvej/bd-holiday-finder/issues"
+  },
+  "homepage": "https://github.com/bparvej/bd-holiday-finder#readme"
+}
